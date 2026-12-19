@@ -13,5 +13,10 @@ provider "aws" {
 
 module "module" {
   source = "./resources"
+  deploy_id = var.deploy_id
+}
 
+variable "deploy_id" {
+  description = "The name of the server instance"
+  type        = string
 }

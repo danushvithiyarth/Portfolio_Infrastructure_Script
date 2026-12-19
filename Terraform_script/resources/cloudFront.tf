@@ -58,26 +58,31 @@ resource "aws_cloudfront_distribution" "portfolio_distribution" {
 
 }
 
-/*
-#To create Invalidation:
 action "aws_cloudfront_create_invalidation" "cache_invalidation" {
   config {
-    distribution_id = aws_cloudfront_distribution.portfolio_distribution.id
+    distribution_id = aws_cloudfront_distribution.portfolio_distribution.ID
     paths           = ["/*"]
   }
 }
 
+variable "deploy_id" {
+  type    = string
+  default = "initial"
+}
+
 resource "terraform_data" "cache-trigger" {
-  input = "trigger-invalidation"
+  input = var.deploy_id
 
   lifecycle {
     action_trigger {
-      events  = [before_create, before_update]
+      events  = [after_create, after_update]
       actions = [action.aws_cloudfront_create_invalidation.cache_invalidation]
     }
   }
+
+  depends_on = [aws_s3_object.portfolio_files] # Replace with your S3 upload resource name
 }
-*/
+
 
 /*
 AWS cli command to create invalidation
