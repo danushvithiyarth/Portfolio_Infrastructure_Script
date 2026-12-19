@@ -60,7 +60,7 @@ resource "aws_cloudfront_distribution" "portfolio_distribution" {
 
 action "aws_cloudfront_create_invalidation" "cache_invalidation" {
   config {
-    distribution_id = aws_cloudfront_distribution.portfolio_distribution.ID
+    distribution_id = aws_cloudfront_distribution.portfolio_distribution.id
     paths           = ["/*"]
   }
 }
