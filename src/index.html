@@ -6,6 +6,7 @@
 <title>Danush Vithiyarth Jaiganesh — DevOps Engineer</title>
 <meta name="description" content="DevOps Engineer specializing in CI/CD automation, Kubernetes, and GitOps on AWS. AWS Certified Cloud Practitioner &amp; CKAD.">
 <link rel="canonical" href="https://portfolio.danushvithiyarth.in/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Danush Vithiyarth Jaiganesh","jobTitle":"DevOps Engineer","url":"https://portfolio.danushvithiyarth.in/","address":{"@type":"PostalAddress","addressLocality":"Riga","addressCountry":"LV"},"alumniOf":"Riga Technical University","sameAs":["https://www.linkedin.com/in/danush-vithiyarth-jaiganesh-a6a704265/","https://github.com/danushvithiyarth"],"knowsAbout":["Kubernetes","Terraform","AWS","CI/CD","GitOps","Prometheus","Grafana"]}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Danush Vithiyarth Jaiganesh">
 <meta property="og:title" content="Danush Vithiyarth Jaiganesh — DevOps Engineer">
@@ -18,7 +19,7 @@
 <link rel="icon" type="image/jpeg" href="IMG_7459-2.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -92,13 +93,13 @@
   <section class="section" id="work">
     <div class="section-head reveal">
       <span class="section-num">01</span>
-      <span class="section-count">4 PROJECTS</span>
+      <span class="section-count">6 PROJECTS</span>
       <h2>FEATURED WORK</h2>
     </div>
 
     <div class="work-list">
 
-      <a class="work-card reveal" href="https://github.com/danushvithiyarth/DevOps-Capstone-Project_CI" target="_blank" rel="noopener">
+      <a class="work-card reveal" href="capstone.html">
         <div class="work-card-top">
           <span class="work-tag">GITOPS PIPELINE</span>
           <span class="work-year">2026</span>
@@ -110,7 +111,7 @@
           <div><strong>VAULT</strong><span>SECRETS MGMT</span></div>
           <div><strong>EKS</strong><span>GITOPS TARGET</span></div>
         </div>
-        <span class="work-link">VIEW REPO &rarr;</span>
+        <span class="work-link">VIEW CASE STUDY &rarr;</span>
       </a>
 
       <a class="work-card reveal" href="https://github.com/danushvithiyarth/DevOps-Lifecycle-JavaApplication.git" target="_blank" rel="noopener">
@@ -128,7 +129,7 @@
         <span class="work-link">VIEW SOURCE &rarr;</span>
       </a>
 
-      <a class="work-card reveal" href="https://github.com/danushvithiyarth/ArgoCd-project-CD_Process" target="_blank" rel="noopener">
+      <a class="work-card reveal" href="argocd-gitops.html">
         <div class="work-card-top">
           <span class="work-tag">CI / CD SPLIT</span>
           <span class="work-year">2025</span>
@@ -140,7 +141,7 @@
           <div><strong>3</strong><span>SECURITY SCANS</span></div>
           <div><strong>DNS</strong><span>CUSTOM DOMAIN</span></div>
         </div>
-        <span class="work-link">VIEW REPO &rarr;</span>
+        <span class="work-link">VIEW CASE STUDY &rarr;</span>
       </a>
 
       <a class="work-card reveal" href="https://github.com/danushvithiyarth/React-Project.git" target="_blank" rel="noopener">
@@ -158,6 +159,42 @@
         <span class="work-link">VIEW SOURCE &rarr;</span>
       </a>
 
+      <div class="work-card reveal">
+        <div class="work-card-top"><span class="work-tag">MASTER&rsquo;S THESIS</span><span class="work-year">IN PROGRESS</span></div>
+        <h3>Resource Allocation in Kubernetes with MARL</h3>
+        <p>Thesis research applying multi-agent reinforcement learning (MARL) to resource allocation in Kubernetes clusters.</p>
+      </div>
+
+      <a class="work-card reveal" href="https://sakthicricketacademy.com/" target="_blank" rel="noopener">
+        <div class="work-card-top"><span class="work-tag">FREELANCE &middot; CLIENT SITE</span><span class="work-year">2026</span></div>
+        <h3>Sakthi Cricket Academy</h3>
+        <p>Live website for a cricket coaching academy in Pollachi: programs and fees, training schedule, player profiles, achievements, photo gallery, FAQ and WhatsApp enquiry. Built, hosted on AWS and maintained for the client.</p>
+        <div class="work-stats">
+          <div><strong>6</strong><span>PROGRAMS LISTED</span></div>
+          <div><strong>LIVE</strong><span>CLIENT SITE</span></div>
+        </div>
+        <span class="work-link">VISIT LIVE SITE &rarr;</span>
+      </a>
+
+    </div>
+
+    <div class="cases">
+      <p class="timeline-label reveal">CASE STUDIES &middot; HOW IT FLOWS</p>
+      <article class="case reveal">
+        <h3>DevOps Capstone &mdash; End-to-End CI/CD on AWS</h3>
+        <p>From an empty AWS account to a monitored, GitOps-delivered Kubernetes workload.</p>
+        <ol class="flow"><li>Terraform apply (Jenkins)</li><li>Checkout + Maven build</li><li>Publish to Nexus</li><li>SonarQube analysis</li><li>OWASP Dependency-Check</li><li>Docker build (latest + v#)</li><li>Trivy image scan</li><li>Push to DockerHub</li><li>Update tag in CD repo</li><li>ArgoCD syncs to EKS</li></ol>
+      </article>
+      <article class="case reveal">
+        <h3>GitOps CI/CD with ArgoCD &amp; Helm</h3>
+        <p>Separate CI and CD repositories, so every change is declarative, scanned and traceable in Git.</p>
+        <ol class="flow"><li>Terraform builds the CI machine</li><li>Maven build + test</li><li>SonarQube + OWASP scans</li><li>Multi-stage Docker build</li><li>Trivy image scan</li><li>Docker Compose test</li><li>Push to DockerHub (latest + build ID)</li><li>Merge updates the CD manifest</li><li>ArgoCD syncs to EKS</li><li>Ingress + custom domain</li></ol>
+      </article>
+    </div>
+
+    <div class="gh-feed reveal" id="ghFeed" hidden>
+      <p class="timeline-label">RECENT GITHUB ACTIVITY &middot; LIVE</p>
+      <ul id="ghList"></ul>
     </div>
   </section>
 
@@ -196,6 +233,11 @@
         <p>Java (Spring Boot) · Python (Django) · Bash · Linux · MySQL · PostgreSQL</p>
       </div>
     </div>
+    <div class="levels reveal">
+      <div class="level"><h4>STRONG</h4><p>Kubernetes &middot; Docker &middot; AWS &middot; Terraform &middot; CI/CD &middot; Git &middot; Linux &middot; Prometheus &middot; Grafana</p></div>
+      <div class="level"><h4>WORKING</h4><p>GitLab CI &middot; Python &middot; Java &middot; Vault &middot; SonarQube &middot; Trivy &middot; Ansible &middot; Kafka</p></div>
+      <div class="level"><h4>LEARNING</h4><p>Go &middot; Artifactory &middot; Splunk</p></div>
+    </div>
   </section>
 
   <!-- CERTS -->
@@ -212,6 +254,7 @@
         <div class="cert-body">
           <h3>AWS Certified Cloud Practitioner <span class="cert-status cert-status--live">VALID</span></h3>
           <p>Amazon Web Services &middot; CLF-C02 &middot; Jan 2026 &ndash; Jan 2029</p>
+          <a class="cert-verify" href="https://www.credly.com/earner/earned/badge/25b82e65-8e25-4410-8d13-f86e86315aad" target="_blank" rel="noopener">VERIFY ON CREDLY &nearr;</a>
         </div>
       </div>
       <div class="cert-row reveal">
@@ -219,6 +262,7 @@
         <div class="cert-body">
           <h3>Certified Kubernetes Application Developer <span class="cert-status cert-status--live">VALID</span></h3>
           <p>The Linux Foundation / CNCF &middot; CKAD &middot; Feb 2026 &ndash; Feb 2028</p>
+          <a class="cert-verify" href="https://www.credly.com/earner/earned/badge/cea69e2f-fba5-45ae-81f0-97223f0f1ec4" target="_blank" rel="noopener">VERIFY ON CREDLY &nearr;</a>
         </div>
       </div>
       <div class="cert-row reveal">
@@ -356,6 +400,8 @@
   </section>
 
 </main>
+
+<p class="site-note">RUNS ON ABOUT &euro;5 / MONTH (DEC 2026) &middot; MOSTLY ROUTE 53, WITH S3 &amp; CLOUDFRONT IN THE FREE TIER<br>LIGHTHOUSE (DEC 2026, PERFORMANCE / ACCESSIBILITY / BEST PRACTICES / SEO) &middot; MOBILE 94 / 100 / 100 / 100 &middot; DESKTOP 100 / 100 / 100 / 100 &middot; <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fportfolio.danushvithiyarth.in%2F" target="_blank" rel="noopener">RE-RUN IT &nearr;</a></p>
 
 <footer class="footer">
   <span>&copy; 2026 DANUSH VITHIYARTH JAIGANESH</span>

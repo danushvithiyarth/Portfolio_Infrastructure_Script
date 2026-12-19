@@ -103,3 +103,23 @@ async function loadSiteStatus(){
   }catch(e){ /* stay hidden */ }
 }
 loadSiteStatus();
+
+// Recent public GitHub activity: real data, hidden if the request fails or is empty.
+async function loadGithubFeed(){
+  try{
+    const res = await fetch('https://api.github.com/users/danushvithiyarth/events/public?per_page=30');
+    if(!res.ok) return;
+    const pushes = (await res.json()).filter(e => e.type === 'PushEvent' && e.payload.commits && e.payload.commits.length).slice(0,5);
+    if(!pushes.length) return;
+    const list = document.getElementById('ghList');
+    pushes.forEach(e => {
+      const li = document.createElement('li');
+      const repo = document.createElement('strong'); repo.textContent = e.repo.name.split('/')[1];
+      const msg = document.createElement('span'); msg.textContent = e.payload.commits[0].message.split('\n')[0];
+      const day = document.createElement('span'); day.textContent = e.created_at.slice(0,10);
+      li.append(repo, msg, day); list.appendChild(li);
+    });
+    document.getElementById('ghFeed').hidden = false;
+  }catch(err){ /* stay hidden */ }
+}
+loadGithubFeed();
