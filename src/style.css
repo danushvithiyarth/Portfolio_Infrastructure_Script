@@ -430,3 +430,9 @@ button, input, textarea{ font-family: var(--mono); }
 .theme-toggle svg{ width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 :root[data-theme="dark"] .icon-moon, :root:not([data-theme="dark"]) .icon-sun{ display:none; }
 .theme-toggle--fixed{ position:fixed; top:14px; right:14px; z-index:60; background:var(--bg); }
+
+/* hosting redesign */
+.hosting-diagram{ margin:0 0 24px; }
+.hosting-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-bottom:8px; }
+.hosting-grid .hosting-step{ min-width:0; width:auto; flex:none; }
+@media (max-width:800px){ .hosting-grid{ grid-template-columns:1fr; } }

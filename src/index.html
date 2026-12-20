@@ -329,45 +329,16 @@
     <p class="foundations-label">INFRASTRUCTURE</p>
     <h2 class="hosting-title">How This Website Is Hosted</h2>
 
-    <div class="hosting-steps reveal">
-      <div class="hosting-step hosting-step--hub">
-        <span class="hosting-step-num">01</span>
-        <h3>TERRAFORM</h3>
-        <p>Defines and provisions every resource below as reusable infrastructure-as-code.</p>
-      </div>
-      <span class="hosting-arrow" aria-hidden="true">&rarr;</span>
-      <div class="hosting-step">
-        <span class="hosting-step-num">02</span>
-        <h3>ROUTE 53</h3>
-        <p>Resolves the custom domain and directs visitors to the site.</p>
-      </div>
-      <span class="hosting-arrow" aria-hidden="true">&rarr;</span>
-      <div class="hosting-step">
-        <span class="hosting-step-num">03</span>
-        <h3>CLOUDFRONT</h3>
-        <p>Distributes the site globally over HTTPS from cached edge locations.</p>
-      </div>
-      <span class="hosting-arrow" aria-hidden="true">&rarr;</span>
-      <div class="hosting-step">
-        <span class="hosting-step-num">04</span>
-        <h3>ACM</h3>
-        <p>Issues the free SSL/TLS certificate CloudFront uses for HTTPS.</p>
-      </div>
-      <span class="hosting-arrow" aria-hidden="true">&rarr;</span>
-      <div class="hosting-step">
-        <span class="hosting-step-num">05</span>
-        <h3>S3</h3>
-        <p>The origin bucket storing the actual site files.</p>
-      </div>
-    </div>
+    <figure class="pj-fig hosting-diagram reveal"><svg class="pj-svg" viewBox="0 0 1000 342" role="img" aria-label="Two paths: a visitor request through Route 53 and CloudFront to S3, and a deploy from a git push through GitHub Actions and Terraform to AWS" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="d-ar"/></marker></defs><rect x="1" y="1" width="998" height="150" class="d-grp"/><text x="24" y="29" class="d-ttl">REQUEST PATH · EVERY VISIT</text><rect x="30" y="58" width="190" height="64" class="d-box"/><text x="125" y="85" text-anchor="middle" class="d-txt" style="font-weight:600">Visitor</text><text x="125" y="104" text-anchor="middle" class="d-lb">browser over HTTPS</text><line x1="220" y1="90" x2="281" y2="90" class="d-ln" marker-end="url(#ah)"/><text x="252" y="82" text-anchor="middle" class="d-lb">resolves</text><rect x="285" y="58" width="190" height="64" class="d-box"/><text x="380" y="85" text-anchor="middle" class="d-txt" style="font-weight:600">Route 53</text><text x="380" y="104" text-anchor="middle" class="d-lb">custom domain DNS</text><line x1="475" y1="90" x2="536" y2="90" class="d-ln" marker-end="url(#ah)"/><text x="507" y="82" text-anchor="middle" class="d-lb">routes</text><rect x="540" y="58" width="190" height="64" class="d-box"/><text x="635" y="85" text-anchor="middle" class="d-txt" style="font-weight:600">CloudFront</text><text x="635" y="104" text-anchor="middle" class="d-lb">edge cache + ACM cert</text><line x1="730" y1="90" x2="791" y2="90" class="d-ln" marker-end="url(#ah)"/><text x="762" y="82" text-anchor="middle" class="d-lb">fetches</text><rect x="795" y="58" width="190" height="64" class="d-box"/><text x="890" y="85" text-anchor="middle" class="d-txt" style="font-weight:600">S3 bucket</text><text x="890" y="104" text-anchor="middle" class="d-lb">site files (origin)</text><rect x="1" y="190" width="998" height="150" class="d-grp"/><text x="24" y="218" class="d-ttl">DEPLOY PATH · EVERY PUSH TO MAIN</text><rect x="30" y="247" width="190" height="64" class="d-box"/><text x="125" y="274" text-anchor="middle" class="d-txt" style="font-weight:600">git push</text><text x="125" y="293" text-anchor="middle" class="d-lb">main branch, same repo</text><line x1="220" y1="279" x2="281" y2="279" class="d-ln" marker-end="url(#ah)"/><text x="252" y="271" text-anchor="middle" class="d-lb">triggers</text><rect x="285" y="247" width="190" height="64" class="d-box"/><text x="380" y="274" text-anchor="middle" class="d-txt" style="font-weight:600">GitHub Actions</text><text x="380" y="293" text-anchor="middle" class="d-lb">checkout + AWS sign-in</text><line x1="475" y1="279" x2="536" y2="279" class="d-ln" marker-end="url(#ah)"/><text x="507" y="271" text-anchor="middle" class="d-lb">runs</text><rect x="540" y="247" width="190" height="64" class="d-box"/><text x="635" y="274" text-anchor="middle" class="d-txt" style="font-weight:600">Terraform</text><text x="635" y="293" text-anchor="middle" class="d-lb">plan + apply each run</text><line x1="730" y1="279" x2="791" y2="279" class="d-ln" marker-end="url(#ah)"/><text x="762" y="271" text-anchor="middle" class="d-lb">applies</text><rect x="795" y="247" width="190" height="64" class="d-box"/><text x="890" y="274" text-anchor="middle" class="d-txt" style="font-weight:600">AWS updated</text><text x="890" y="293" text-anchor="middle" class="d-lb">S3 files + infrastructure</text><path d="M890 245 L890 126" class="d-arc" marker-end="url(#ah)"/><text x="878" y="176" text-anchor="end" class="d-lb">updates files + config</text></svg></figure>
+    <div class="hosting-grid reveal"><div class="hosting-step"><span class="hosting-step-num">01</span><h3>GITHUB ACTIONS</h3><p>A push to main starts the workflow, which checks out the repository, signs in to AWS and runs Terraform.</p></div><div class="hosting-step hosting-step--hub"><span class="hosting-step-num">02</span><h3>TERRAFORM</h3><p>Plans and applies on every run, shipping the site files together with the infrastructure from the same repository, tagged with the run ID.</p></div><div class="hosting-step"><span class="hosting-step-num">03</span><h3>ROUTE 53</h3><p>Resolves the custom domain and directs visitors to the site.</p></div><div class="hosting-step"><span class="hosting-step-num">04</span><h3>CLOUDFRONT</h3><p>Distributes the site globally over HTTPS from cached edge locations.</p></div><div class="hosting-step"><span class="hosting-step-num">05</span><h3>ACM</h3><p>Issues the free SSL/TLS certificate CloudFront uses for HTTPS.</p></div><div class="hosting-step"><span class="hosting-step-num">06</span><h3>S3</h3><p>The origin bucket storing the actual site files.</p></div></div>
 
-    <p class="stack-note-body reveal">This portfolio runs on a fully static AWS stack, provisioned entirely with <strong>Terraform</strong> rather than clicked together in the console: one script defines the <strong>S3</strong> bucket, the <strong>CloudFront</strong> distribution, the <strong>ACM</strong> certificate, and the <strong>Route 53</strong> DNS records, so the whole setup can be torn down and rebuilt identically with a single command. No servers to patch, no framework — just the same infrastructure-as-code practices used in production. The UI itself was designed and coded with <strong>Claude</strong> (Anthropic's AI assistant) — using AI tooling well is part of working effectively as a modern DevOps engineer.</p>
+    <p class="stack-note-body reveal">This portfolio runs on a fully static AWS stack, provisioned entirely with <strong>Terraform</strong> rather than clicked together in the console. The site code, the Terraform scripts and the <strong>GitHub Actions</strong> workflow live in one repository, so a push to <strong>main</strong> runs Terraform, which updates the <strong>S3</strong> files and the rest of the infrastructure in a single run. No servers to patch, no framework: just the same infrastructure-as-code practices used in production. The UI itself was designed and coded with <strong>Claude</strong> (Anthropic's AI assistant) — using AI tooling well is part of working effectively as a modern DevOps engineer.</p>
 
     <a class="repo-link reveal" href="https://github.com/danushvithiyarth/Portfolio_Infrastructure_Script" target="_blank" rel="noopener">
       <div>
-        <span class="repo-link-label">TERRAFORM SOURCE</span>
+        <span class="repo-link-label">SOURCE + TERRAFORM</span>
         <span class="repo-link-title">Infrastructure Script</span>
-        <span class="repo-link-desc">You can find the terraform script for this infrastructure in my GitHub.</span>
+        <span class="repo-link-desc">The site code, Terraform scripts and GitHub Actions workflow for this infrastructure are in my GitHub.</span>
       </div>
       <span class="repo-link-arrow">&rarr;</span>
     </a>
