@@ -49,4 +49,5 @@ jobs:
         cd Terraform_script
         terraform init -input=false
         terraform plan -input=false -var="deploy_id=${{ github.run_id }}" -out=tfplan
+        terraform fmt
         terraform apply -auto-approve tfplan
