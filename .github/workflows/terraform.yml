@@ -38,4 +38,14 @@ jobs:
     # Initialize a new or existing Terraform working directory by creating initial files, loading any remote state, downloading modules, etc.
     - name: Pipeline Instruction
       run: |
+        rm -rf /home/runner/work/Portfolio_Infrastructure_Script/Portfolio_Infrastructure_Script/Terraform_script/resources/portfolio-src/*
+        ls /home/runner/work/Portfolio_Infrastructure_Script/Portfolio_Infrastructure_Script/Terraform_script/resources/portfolio-src
+        cd /home/runner/work/Portfolio_Infrastructure_Script/Portfolio_Infrastructure_Script/src/
+        cp -r . /home/runner/work/Portfolio_Infrastructure_Script/Portfolio_Infrastructure_Script/Terraform_script/resources/portfolio-src/
+        ls /home/runner/work/Portfolio_Infrastructure_Script/Portfolio_Infrastructure_Script/Terraform_script/resources/portfolio-src/
+        cd /home/runner/work/Portfolio_Infrastructure_Script/Portfolio_Infrastructure_Script/Terraform_script/
         ls
+        terraform init -input=false
+        terraform plan -input=false -var="deploy_id=${{ secrets.GITHUB_RUN_ID }}" -out=tfplan
+        terraform show -no-color tfplan > tfplan.txt
+        terraform apply -auto-approve -var="deploy_id=${{ secrets.GITHUB_RUN_ID }}"
