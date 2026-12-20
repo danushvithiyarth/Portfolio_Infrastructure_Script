@@ -35,17 +35,18 @@ jobs:
     - name: Setup Terraform
       uses: hashicorp/setup-terraform@v1
 
-    # Initialize a new or existing Terraform working directory by creating initial files, loading any remote state, downloading modules, etc.
-    - name: Pipeline Instruction
+   
+    - name: Source Code Setup
       run: |
-        rm -rf /home/runner/work/Portfolio_Infrastructure_Script/Portfolio_Infrastructure_Script/Terraform_script/resources/portfolio-src/*
-        ls /home/runner/work/Portfolio_Infrastructure_Script/Portfolio_Infrastructure_Script/Terraform_script/resources/portfolio-src
-        cd /home/runner/work/Portfolio_Infrastructure_Script/Portfolio_Infrastructure_Script/src/
-        cp -r . /home/runner/work/Portfolio_Infrastructure_Script/Portfolio_Infrastructure_Script/Terraform_script/resources/portfolio-src/
-        ls /home/runner/work/Portfolio_Infrastructure_Script/Portfolio_Infrastructure_Script/Terraform_script/resources/portfolio-src/
-        cd /home/runner/work/Portfolio_Infrastructure_Script/Portfolio_Infrastructure_Script/Terraform_script/
-        ls
+        set -euo pipefail
+
+        rm -rf Terraform_script/resources/portfolio-src
+        mkdir -p Terraform_script/resources/portfolio-src
+        cp -r src/. Terraform_script/resources/portfolio-src/
+
+    - name: Terraform script
+      run: |
+        cd Terraform_script
         terraform init -input=false
-        terraform plan -input=false -var="deploy_id=${{ secrets.GITHUB_RUN_ID }}" -out=tfplan
-        terraform show -no-color tfplan > tfplan.txt
-        terraform apply -auto-approve -var="deploy_id=${{ secrets.GITHUB_RUN_ID }}"
+        terraform plan -input=false -var="deploy_id=${{ github.run_id }}" -out=tfplan
+        terraform apply -auto-approve tfplan
